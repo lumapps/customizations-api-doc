@@ -56,7 +56,7 @@ We could argue that when adding a certain customization, this would disable a sp
 
 As of today, it is not possible to execute two separate `render` in order to render independent customizations to the same target and place. This means that executing `render` multiple times in order to show multiple components will just override the previous customization with the new one.
 
-We currently do not support this feature, mainly because displaying multiple components is supported by using the component [FlexBox](./api#flexbox). Morevoer, development and debugging made more sense with the current approach. You create a customization, test it in the console, make a change and run the code again and the customization gets updated. In this scenario, there is no need to reset, refresh or do anything in particular to see the updated customization.
+We currently do not support this feature, mainly because displaying multiple components is supported by using the component [FlexBox](./api/components#flexbox). Morevoer, development and debugging made more sense with the current approach. You create a customization, test it in the console, make a change and run the code again and the customization gets updated. In this scenario, there is no need to reset, refresh or do anything in particular to see the updated customization.
 
 ## Why some features need extra CSS in order to work?
 
