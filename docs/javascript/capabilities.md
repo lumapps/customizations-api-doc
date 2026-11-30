@@ -142,7 +142,7 @@ window.lumapps.customize(({ render, targets, placement, components, session }) =
 - Consider the performance impact on public pages with high traffic
 - Regularly review and audit public customizations for security issues
 
-For more detailed information, see the [Public Site Customizations Security](./api#public-site-customizations-security) section in the API documentation.
+For more detailed information, see the [Public Site Customizations Security](./api/customize#public-site-customizations-security) section in the API documentation.
 
 
 ## Components
@@ -521,7 +521,7 @@ Target that allows customizing the user organization chart.
 
 **Notes:**
 * The `User space` feature flag must be enabled in order to access the new user profile experience.
-* The displayed user's data can be retrieved using [context](./api#organization-chart-context).
+* The displayed user's data can be retrieved using [context](./api/render#organization-chart-context).
 
 ### Page
 
@@ -1038,7 +1038,7 @@ Dynamic target that allows customizing the surroundings of a [widget](https://do
 The Customizations API allows, among other things, developers to listen predefined events on several sections of their sites. One of the goals of this API is to expose set of props based on user actions that can be easily used for instance for component customization in order to render additional components in some specific cases while reusing the Customization API `render` function.
 
 In order to understand the possibilities that we have with this API, we need to first define the different elements that compose a `Event`. These components are:
-- **Event**: This is the event that we want to use as reference for our customization. It is to be noted that there is a predefined list of events that are marked as [events](./api.md#events).
+- **Event**: This is the event that we want to use as reference for our customization. It is to be noted that there is a predefined list of events that are marked as [events](./api/events).
 
 - **Callback**: This is where props from a given event can be retrieved. Each events has its own set of props that can be used for rendering a custom components based on props values or send tracking events to collect data on users actions. Using this capabilities it becomes possible to have one component communicating with another one.
 

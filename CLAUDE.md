@@ -14,7 +14,10 @@ The documentation is organized hierarchically:
 
 - **Main entry point**: [docs/index.md](docs/index.md) - Customizations API overview
 - **JavaScript API**: [docs/javascript.md](docs/javascript.md) and subdirectory [docs/javascript/](docs/javascript/)
-  - API reference: [docs/javascript/api.md](docs/javascript/api.md)
+  - API reference: [docs/javascript/api.md](docs/javascript/api.md) - index page that links to one page per API section under [docs/javascript/api/](docs/javascript/api/) (these pages have `nav_exclude: true`)
+    - [customize](docs/javascript/api/customize.md), [events](docs/javascript/api/events.md), [targets](docs/javascript/api/targets.md), [placements](docs/javascript/api/placements.md)
+    - [components](docs/javascript/api/components.md), [constants](docs/javascript/api/constants.md), [render](docs/javascript/api/render.md), [session](docs/javascript/api/session.md)
+    - [functions](docs/javascript/api/functions.md), [CSS classes](docs/javascript/api/css-classes.md), [icons](docs/javascript/api/icons.md)
   - Capabilities: [docs/javascript/capabilities.md](docs/javascript/capabilities.md)
   - Best practices: [docs/javascript/best-pratices.md](docs/javascript/best-pratices.md)
   - Development & deployment: [docs/javascript/development-and-deployment.md](docs/javascript/development-and-deployment.md)
