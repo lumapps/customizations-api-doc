@@ -9,13 +9,14 @@ grand_parent: Customizations API
 
 # API
 
-The main entrypoint of this API is the object ```window.lumapps```. On this object, the following functions are available:
+The main entrypoint of this API is the object ```window.lumapps```. On this object, the following functions and objects are available:
 - [customize](#customize)
 - [setText](#settext)
 - [disable](#disable)
 - [getCurrentContent](#getcurrentcontent)
 - [getInternalUrl](#getinternalurl)
 - [displayNotification](#displaynotification)
+- [userContext](#usercontext)
 - [addWidgetFilters](#addwidgetfilters)
 - [addSearchFilters](#addsearchfilters)
 
@@ -1470,6 +1471,51 @@ window.lumapps.customize(({ session, constants }) => {
     window.lumapps.displayNotification(Kind.success, message[language]);
 });
 ```
+
+### userContext
+
+`userContext` is an object that gives the current user context: the location (org unit) that the user picked in the context switch.
+
+The object exists only while the `context-switch` feature flag is enabled for your organization. LumApps sets it when the application loads, so a script in the `<head>` tag does not find it yet. Read it inside the [customize](#customize) callback, and always check that it exists before you use it:
+
+```js
+window.lumapps.customize(() => {
+    if (window.lumapps.userContext) {
+        // The context switch is enabled.
+    }
+});
+```
+
+It has two functions:
+
+| Function                     | Description                                                                                                                                                                   | Return type                            |
+|------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------|
+| `getCurrent()`               | Returns the current user context: the org unit id (`id`) and the org unit name (`name`). Returns `null` when the user has no current user context.                             | `{ id: string, name: string } \| null` |
+| `subscribeCurrent(callback)` | Calls `callback` with the new value (`{ id, name }` or `null`) after each change of the current user context. Returns a teardown function: call it to stop the subscription. | `() => void`                           |
+
+The current user context can change after the page starts, for example when the user picks another location. Do not read it only once: subscribe to its changes. Only the current browser tab gets the changes: a location picked in another tab does not call `callback`.
+
+```js
+window.lumapps.customize(() => {
+    const { userContext } = window.lumapps;
+
+    if (!userContext) {
+        return;
+    }
+
+    const onUserContextChange = (currentContext) => {
+        // currentContext is { id, name } or null.
+    };
+
+    onUserContextChange(userContext.getCurrent());
+    // Call stopListening() when you no longer need the changes.
+    const stopListening = userContext.subscribeCurrent(onUserContextChange);
+});
+```
+
+**Important:** The user context is a preference of the user, kept in the browser. It gives no permission, and the user can change it. Do not use it to hide or protect data. A user who never picked a location, for example an anonymous user on a public site (see [security considerations](#public-site-customizations-security)), has no current user context: your code must handle `null`.
+
+Use only these two functions. The storage keys and the events that LumApps uses to keep the user context are internal: they are not part of this API and can change at any time.
 
 ### addWidgetFilters
 
